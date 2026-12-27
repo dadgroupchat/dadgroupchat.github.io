@@ -1,0 +1,24 @@
+---
+// The words are Danny's, from the Substack about page.
+import '../styles/paper.css';
+import Base from '../layouts/Base.astro';
+import PreviewNote from '../components/PreviewNote.astro';
+import Scene from '../components/Scene.astro';
+import Subscribe from '../components/Subscribe.astro';
+---
+<Base title="about" current="about" theme="teal" description="Danny Chu is a husband and father of 2 boys, and the dad behind the dad group chat.">
+  <PreviewNote slot="preview" />
+  <Scene art="between-beach" phone="scenes-b/beach" pw={1500} ph={1267} clear="22vw" eager alt="Two brothers on a beach. One crouches and listens while the other tells a story.">
+    <h1 class="t-display-l">hi, my name is Danny Chu</h1>
+    <p class="t-body-l">I am a husband and father of 2 boys.</p>
+  </Scene>
+  <section class="band"><article class="mid prose t-body-l">
+      <p>I spent more than 10 years building businesses. In 2017, I committed to building a marriage. In 2021, my wife and I committed to building a family when we welcomed our first son. Since then, I've been working hard to be the best version of myself for my wife and my boys.</p>
+      <h2 class="t-heading">why does this exist?</h2>
+      <p>I've experienced the joy of living life with people, not alone. Whether it's a business, a family, the longstanding fantasy football league, or the yearly golf trip, life is better when it's with people you love. Building anything is no different, in my opinion.</p>
+      <p>So after experiencing the ups and downs of being a dad, I realized I wanted (needed) a way to connect with other men on this journey.</p>
+      <p>Please feel free to join in whenever and wherever you think it would be of value to you.</p>
+      <p class="t-hand">Thanks, Danny</p>
+  </article></section>
+  <section class="band last"><div class="mid"><h2 class="t-display-l">you've been added to the group chat</h2><Subscribe bare /></div></section>
+</Base>

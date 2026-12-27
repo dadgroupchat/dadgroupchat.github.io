@@ -1,0 +1,10 @@
+---
+import Subscribe from './Subscribe.astro';
+import { EYEBROW, HERO_LINE, SUBHEAD } from '../config.js';
+---
+<div class="hero-copy">
+  <p class="t-eyebrow accent">{EYEBROW}</p>
+  <h1 class="big">{HERO_LINE}</h1>
+  <p class="t-body-l muted">{SUBHEAD}</p>
+  <Subscribe bare />
+</div>

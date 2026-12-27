@@ -1,0 +1,49 @@
+---
+import '../styles/paper.css';
+import Base from '../layouts/Base.astro';
+import PreviewNote from '../components/PreviewNote.astro';
+import Scene from '../components/Scene.astro';
+import Copy from '../components/Copy.astro';
+import Subscribe from '../components/Subscribe.astro';
+import PostGrid from '../components/PostGrid.astro';
+import ShowMore from '../components/ShowMore.astro';
+import { getSite } from '../lib/site.js';
+const { posts, guide } = await getSite();
+---
+<Base title="newsletter" current="newsletter" theme="teal">
+  <PreviewNote slot="preview" />
+  <div class="plane">
+    {[['day', 'teal'], ['night', 'night']].map(([mode, dir]) => <div class={`lockers ${mode}`}><img src={`/art/${dir}/lockers.webp`} width="1900" height="88" alt="" loading="lazy" /></div>)}
+    <Scene art="between-plane" h={903} phone="scenes-b/window" pw={1500} ph={1660} clear="5vw" eager alt="Inside a plane cabin. Two brothers sit either side of a window.">
+      <div class="glass">
+        <h1 class="t-display-l">newsletter</h1>
+        <Copy id="newsletterIntro" class="t-body-l" guide={guide} />
+        {posts.length === 0 && <p class="t-body-l">The first one isn't out yet. Leave your email and I'll send it to you.</p>}
+        <Subscribe bare />
+        <div class="wing">{[['day', 'teal'], ['night', 'night']].map(([mode, dir]) => <img class={mode} src={`/art/${dir}/wing.webp`} width="1100" height="275" alt="" loading="lazy" />)}</div>
+      </div>
+    </Scene>
+  </div>
+  {posts.length > 0 && <section class="band"><div class="page">
+    <PostGrid posts={posts} id="newsletters" />
+    <ShowMore list="newsletters" total={posts.length} size={12} label="show older newsletters" />
+  </div></section>}
+</Base>
+<style>
+  .plane { position: relative; }
+  .lockers { position: absolute; z-index: 1; inset: 0 0 auto; }
+  .plane img { width: 100%; height: auto; }
+  .wing img { vertical-align: bottom; }
+  @media (max-width: 879px) { .lockers { visibility: hidden; height: 0; overflow: hidden; } }
+  .glass { display: grid; gap: var(--space-4); background: var(--glass); border: 20px solid var(--frame); border-radius: 72px; padding: var(--space-7) var(--space-6) 0; overflow: clip; --border: #5E9C8B; }
+  .glass :global(.field) { margin-top: var(--space-2); }
+  .wing { display: block; width: calc(100% + 2 * var(--space-6)); margin: var(--space-2) calc(-1 * var(--space-6)) 0; align-self: end; }
+  @media (max-width: 479px) { .glass { padding: var(--space-6) var(--space-5) 0; border-width: 14px; border-radius: 56px; } .wing { width: calc(100% + 2 * var(--space-5)); margin-left: calc(-1 * var(--space-5)); } }
+  @media (min-width: 880px) {
+    .plane { background: var(--cabin); }
+    .plane :global(.scene) { padding-top: calc(4.6vw + var(--space-5)); min-height: 50vw; }
+    .plane :global(.words) { width: min(40%, 700px); padding-bottom: 7vw; }
+    .glass { display: flex; flex-direction: column; min-height: 34vw; border-radius: 96px; border-width: 24px; }
+    .wing { margin-top: auto; }
+  }
+</style>

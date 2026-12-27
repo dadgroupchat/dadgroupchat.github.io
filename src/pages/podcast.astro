@@ -1,0 +1,53 @@
+---
+import '../styles/paper.css';
+import Base from '../layouts/Base.astro';
+import PreviewNote from '../components/PreviewNote.astro';
+import Scene from '../components/Scene.astro';
+import Copy from '../components/Copy.astro';
+import Subscribe from '../components/Subscribe.astro';
+import ShowMore from '../components/ShowMore.astro';
+import Player from '../components/Player.astro';
+import { episodeLabel, shortDate } from '../lib/feed.js';
+import { getSite } from '../lib/site.js';
+import { COPY } from '../data/home.js';
+import { SUBHEAD } from '../config.js';
+const { episodes, guide } = await getSite();
+const topics = [1, 2, 3].filter((i) => guide || COPY[`topic${i}Title`]);
+---
+<Base title="podcast" current="podcast" theme="teal">
+  <PreviewNote slot="preview" />
+  <Scene art="between-ballpark" phone="scenes-b/ballpark" pw={1500} ph={1779} clear="25vw" eager alt="Two brothers in baseball shirts at a ballpark railing. A ball is in the air between them.">
+    <h1 class="t-display-l">podcast</h1>
+    <p class="t-body-l">{SUBHEAD}</p>
+    <Copy id="episodesIntro" class="t-body" guide={guide} />
+  </Scene>
+  <section class="band mint"><div class="mid">
+    {episodes.length === 0 && <p class="t-body-l">The first episode isn't out yet. Leave your email and I'll send it to you.</p>}
+    {episodes.length > 0 && <ol class="rows" id="episodes">
+      {episodes.map((e) => (
+        <li class="episode" id={`episode-${e.number}`}>
+          <p class="t-label accent">{episodeLabel(e)}</p>
+          <h2 class="t-heading">{e.title}</h2>
+          <p class="t-body">{e.hook}</p>
+          <Player episode={e} />
+          <p class="t-body-s muted">{shortDate(e.date)}{!e.sample && <Fragment>, <a class="notes" href={e.url}>episode notes</a></Fragment>}</p>
+        </li>
+      ))}
+    </ol>}
+    <ShowMore list="episodes" total={episodes.length} size={10} label="show older episodes" />
+  </div></section>
+  {topics.length > 0 && <section class="band"><div class="page topics">
+    {topics.map((i) => <div><Copy id={`topic${i}Title`} as="h2" class="t-heading" guide={guide} /><Copy id={`topic${i}Body`} class="t-body" guide={guide} /></div>)}
+  </div></section>}
+  {(guide || COPY.guestTitle) && <section class="band petrol"><div class="mid guest-ask">
+    <Copy id="guestTitle" as="h2" class="t-display-l" guide={guide} /><Copy id="guestBody" class="t-body-l" guide={guide} />
+  </div></section>}
+  <section class="band last"><div class="mid"><h2 class="t-display-l">you've been added to the group chat</h2><Subscribe bare /></div></section>
+</Base>
+<style>
+  .episode { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); padding: var(--space-6) 0; }
+  .notes { color: var(--accent); text-underline-offset: 4px; }
+  .topics { display: grid; gap: var(--space-7); }
+  .topics div, .guest-ask { display: grid; gap: var(--space-4); align-content: start; }
+  @media (min-width: 880px) { .topics { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+</style>

@@ -1,0 +1,28 @@
+---
+// Long lists open a page at a time. Everything is in the html, so search engines and visitors without scripts get it all.
+const { list, total, size, label } = Astro.props;
+---
+{total > size && <p class="more-row" data-more={list} data-size={size} hidden><button class="btn btn-secondary" type="button" aria-controls={list}>{label}</button><span class="t-body-s" role="status"></span></p>}
+<style>.more-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); margin-top: var(--space-6); } .more-row[hidden] { display: none; }</style>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-more]').forEach((row) => {
+    const items = [...document.getElementById(row.dataset.more!)!.children] as HTMLElement[], size = Number(row.dataset.size);
+    // a link straight to an old episode opens the list that far
+    const target = location.hash ? items.findIndex((i) => `#${i.id}` === location.hash) : -1;
+    let shown = Math.max(size, target + 1);
+    const draw = () => {
+      items.forEach((i, n) => (i.hidden = n >= shown));
+      row.hidden = false;
+      row.querySelector('span')!.textContent = `${Math.min(shown, items.length)} of ${items.length}`;
+      row.querySelector('button')!.hidden = shown >= items.length;
+    };
+    row.querySelector('button')!.addEventListener('click', () => {
+      const next = items[shown];
+      shown += size;
+      draw();
+      next?.querySelector<HTMLElement>('a, button')?.focus({ preventScroll: true });
+    });
+    draw();
+    if (target >= size) items[target].scrollIntoView();
+  });
+</script>

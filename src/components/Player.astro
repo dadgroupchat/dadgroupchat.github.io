@@ -1,0 +1,45 @@
+---
+const { episode } = Astro.props;
+---
+<div class="player" data-player>
+  <button class="btn btn-secondary" type="button" aria-label={`listen to ${episode.title}`}>listen</button>
+  {episode.audio && <input type="range" min="0" max="100" step="0.1" value="0" aria-label="position" />}
+  <span class="t-body-s muted" data-time role="status">{episode.duration}</span>
+  {episode.audio && <audio src={episode.audio} preload="none"></audio>}
+</div>
+<script>
+  const clock = (s: number) => {
+    const t = Math.floor(s), h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), x = String(t % 60).padStart(2, '0');
+    return h ? `${h}:${String(m).padStart(2, '0')}:${x}` : `${m}:${x}`;
+  };
+  document.querySelectorAll<HTMLElement>('[data-player]').forEach((el) => {
+    const btn = el.querySelector('button')!;
+    const time = el.querySelector<HTMLElement>('[data-time]')!;
+    const bar = el.querySelector('input');
+    const audio = el.querySelector('audio');
+    if (!audio || !bar) {
+      btn.addEventListener('click', () => (time.textContent = 'sample episode. no audio yet.'));
+      return;
+    }
+    time.removeAttribute('role');
+    btn.addEventListener('click', () => {
+      if (!audio.paused) return audio.pause();
+      document.querySelectorAll('audio').forEach((a) => a !== audio && a.pause());
+      audio.play().catch(() => (time.textContent = "that didn't load. try again."));
+    });
+    const label = () => {
+      btn.textContent = audio.paused ? 'listen' : 'pause';
+      btn.setAttribute('aria-label', (btn.getAttribute('aria-label') ?? '').replace(/^(listen to|pause)/, audio.paused ? 'listen to' : 'pause'));
+    };
+    audio.addEventListener('play', label);
+    audio.addEventListener('pause', label);
+    audio.addEventListener('timeupdate', () => {
+      if (!audio.duration) return;
+      bar.value = String((audio.currentTime / audio.duration) * 100);
+      time.textContent = `${clock(audio.currentTime)} / ${clock(audio.duration)}`;
+    });
+    bar.addEventListener('input', () => {
+      if (audio.duration) audio.currentTime = (Number(bar.value) / 100) * audio.duration;
+    });
+  });
+</script>

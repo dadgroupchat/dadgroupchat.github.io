@@ -1,0 +1,36 @@
+---
+import { SUBSTACK } from '../config.js';
+// bare: just the field, for a hero. Otherwise the full panel.
+const { bare = false, id = 'email' } = Astro.props;
+---
+<div class:list={{ panel: !bare }}>
+  {!bare && (
+    <p class="t-eyebrow accent">the dad group chat</p>
+    <h2 class="t-heading">you've been added to the group chat</h2>
+    <p class="t-body muted blurb">A new episode and a short note from me. Reply to any of them.</p>
+  )}
+  <form class="field" data-subscribe action={`${SUBSTACK}/subscribe`} method="get" novalidate>
+    <label class="sr" for={id}>email address</label>
+    <input id={id} name="email" type="email" placeholder="your email" autocomplete="email" required aria-describedby={`${id}-error`} />
+    <button class="btn btn-primary" type="submit">subscribe</button>
+  </form>
+  <p class="field-error t-body-s" id={`${id}-error`} role="alert"></p>
+  <p class="t-body-s muted blurb">You'll confirm on Substack. Unsubscribe whenever.</p>
+</div>
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-subscribe]').forEach((form) => {
+    const input = form.querySelector('input')!;
+    const error = document.getElementById(`${input.id}-error`)!;
+    form.addEventListener('submit', (e) => {
+      if (input.checkValidity()) return;
+      e.preventDefault();
+      error.textContent = input.value ? "that email doesn't look right." : 'type your email first.';
+      input.setAttribute('aria-invalid', 'true');
+      input.focus();
+    });
+    input.addEventListener('input', () => {
+      error.textContent = '';
+      input.removeAttribute('aria-invalid');
+    });
+  });
+</script>

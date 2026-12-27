@@ -1,0 +1,11 @@
+---
+// Your words, or a stand-in set in the same type so the layout reads true. Edit src/data/home.js.
+import { COPY, HINTS } from '../data/home.js';
+const { id, as: Tag = 'p', class: cls, guide = true } = Astro.props;
+const [n, hint, words] = HINTS[id];
+---
+{COPY[id] ? <Tag class={cls}>{COPY[id]}</Tag> : guide && <Tag class:list={[cls, 'todo']}><span class="n" title={words}>{n}</span>[{hint}{Tag === 'p' && `. ${words}`}]</Tag>}
+<style>
+  .todo { text-wrap: pretty; }
+  .n { display: inline-grid; place-items: center; min-width: 24px; height: 24px; padding: 0 4px; margin-right: 10px; vertical-align: middle; background: var(--mark, #EF381C); color: #101719; font: 500 13px/1 var(--font-display); letter-spacing: 0; }
+</style>

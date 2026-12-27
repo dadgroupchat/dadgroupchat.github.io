@@ -1,0 +1,35 @@
+---
+// Newsletters as cut sheets of coloured paper. The colours run in sevens so columns never line up in stripes.
+import { shortDate } from '../lib/feed.js';
+const { posts, id, as: Tag = 'h2' } = Astro.props;
+const paper = ['sand', 'deep', 'mist', 'sand', 'red', 'mist', 'deep'];
+---
+<ul class="sheets" id={id}>
+  {posts.map((p, i) => (
+    <li>
+      <a class:list={['sheet', paper[i % 7], `cut-${i % 3}`]} href={p.sample ? '/newsletter/' : p.url}>
+        <span class="t-body-s">{shortDate(p.date)}</span>
+        <Tag class="t-heading">{p.title}</Tag>
+        {p.hook && <p class="t-body">{p.hook}</p>}
+      </a>
+    </li>
+  ))}
+</ul>
+<style>
+  .sheets { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(270px, 100%), 1fr)); gap: var(--space-5); }
+  li[hidden] { display: none; }
+  .sheet { position: relative; isolation: isolate; display: flex; flex-direction: column; gap: var(--space-3); height: 100%; min-height: 250px; padding: var(--space-6) var(--space-5); color: var(--ink); text-decoration: none; --ink: #10262A; --paper: var(--sand); }
+  .sheet::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--paper); transition: transform .18s; }
+  .cut-0::before { clip-path: polygon(0 1.5%, 34% 0, 71% 1.2%, 100% 0, 99% 47%, 100% 98%, 62% 100%, 28% 98.6%, 1% 100%, .4% 52%); }
+  .cut-1::before { clip-path: polygon(.8% 0, 45% 1.4%, 100% .6%, 99.2% 36%, 100% 100%, 57% 98.4%, 22% 100%, 0 98.8%, .9% 61%); }
+  .cut-2::before { clip-path: polygon(0 .4%, 26% 1.6%, 68% 0, 99.4% 1.2%, 100% 58%, 98.8% 99%, 39% 100%, 0 98.2%, 1% 33%); }
+  .deep { --paper: var(--deep); --ink: #F5EAD2; }
+  .mist { --paper: var(--mist); }
+  .red { --paper: var(--red); --ink: #0B1214; }
+  .t-heading { margin-top: auto; text-wrap: balance; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+  .sheet p { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .sheet:hover .t-heading { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; }
+  .sheet:hover::before { transform: rotate(-.8deg); }
+  @media (prefers-reduced-motion: reduce) { .sheet::before { transition: none; } .sheet:hover::before { transform: none; } }
+  @media (max-width: 599px) { .sheet { min-height: 190px; } }
+</style>

@@ -1,0 +1,79 @@
+---
+import '../styles/tokens.css';
+import '../styles/site.css';
+import { NAME, DESCRIPTION } from '../config.js';
+const { title, current, noindex = false, theme, description = DESCRIPTION } = Astro.props;
+const full = title ? `${title} · ${NAME}` : NAME;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const nav = ['podcast', 'newsletter', 'about'];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{full}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={full} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content={new URL('/share.jpg', Astro.site).href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content={theme === 'teal' ? '#FFFEFA' : '#F4EEE2'} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {theme === 'teal' && <script is:inline>
+      // before anything is drawn: light, unless they chose dark last time
+      (() => {
+        const root = document.documentElement;
+        const saved = () => { try { return localStorage.getItem('mode'); } catch { return null; } };
+        const show = (mode) => {
+          root.dataset.mode = mode;
+          document.querySelector('meta[name="theme-color"]').content = mode === 'dark' ? '#0B1719' : '#FFFEFA';
+          document.querySelector('.mode')?.setAttribute('aria-label', mode === 'dark' ? 'switch to light mode' : 'switch to dark mode');
+        };
+        const now = () => show(saved() === 'dark' ? 'dark' : 'light');
+        now();
+        addEventListener('storage', now);
+        addEventListener('DOMContentLoaded', () => {
+          now();
+          document.querySelector('.mode').addEventListener('click', () => {
+            const mode = root.dataset.mode === 'dark' ? 'light' : 'dark';
+            try { localStorage.setItem('mode', mode); } catch {}
+            show(mode);
+          });
+        });
+      })();
+    </script>}
+    {noindex && <meta name="robots" content="noindex" />}
+  </head>
+  <body class={theme && `theme-${theme}`}>
+    <slot name="preview" />
+    <header class="bar">
+      <div class="page">
+        <a class="masthead" href="/">{NAME}</a>
+        <div class="tools">
+          <nav class="nav t-nav" aria-label="main">
+            {nav.map((n) => <a href={`/${n}/`} aria-current={current === n ? 'page' : undefined}>{n}</a>)}
+          </nav>
+          {theme === 'teal' && <button class="mode" type="button" aria-label="switch to dark mode">
+            <svg class="to-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" /></svg>
+            <svg class="to-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2.5M12 19v2.5M2.5 12h2.5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" /></svg>
+          </button>}
+        </div>
+      </div>
+    </header>
+    <main><slot /></main>
+    <footer class="foot">
+      <div class="page">
+        <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+        <nav class="nav t-nav" aria-label="footer">
+          {nav.map((n) => <a href={`/${n}/`}>{n}</a>)}
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

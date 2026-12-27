@@ -1,0 +1,26 @@
+---
+// A brother on each side, the words between them. Phones get the whole picture under the words.
+const { art, phone, w = 1900, h = 855, pw, ph, alt, clear = '16vw', eager = false, empty = false } = Astro.props;
+---
+<section class:list={['scene', { empty }]} style={`--clear:${clear}`}>
+  <div class="words"><slot /></div>
+  {[['day', 'teal', phone], ['night', 'night', `night/${phone.split('/').pop()}`]].map(([mode, dir, small]) => (
+    <picture class={mode}>
+      <source media="(max-width: 879px)" srcset={`/art/${small}.webp`} width={pw} height={ph} />
+      <img src={`/art/${dir}/${art}.webp`} width={w} height={h} alt={alt} loading="lazy" fetchpriority={eager ? 'high' : undefined} />
+    </picture>
+  ))}
+</section>
+<style>
+  .scene { position: relative; overflow: clip; padding-top: var(--space-7); }
+  .words { width: min(100% - 2 * var(--space-6), 560px); margin: 0 auto; display: grid; gap: var(--space-5); min-width: 0; }
+  picture { display: block; margin-top: var(--space-6); }
+  img { display: block; width: 100%; height: auto; }
+  @media (max-width: 479px) { .words { width: calc(100% - 2 * var(--space-5)); } }
+  @media (min-width: 880px) {
+    .scene { min-height: clamp(520px, 48vw, 1280px); }
+    .empty { min-height: 45vw; }
+    .words { position: relative; z-index: 1; width: min(42%, 600px); padding-bottom: var(--clear); }
+    picture { margin: 0; position: absolute; inset: auto 0 0; }
+  }
+</style>

@@ -1,0 +1,56 @@
+/* Painted, cut paper. Flat: no shadows, no torn edges. Paint stops at the cut. */
+.cut { position: relative; overflow: hidden; isolation: isolate; background: var(--c); }
+.cut::before { content: ''; position: absolute; inset: -70%; z-index: -1; background: url(/art/brush.webp); rotate: var(--a, 20deg); mix-blend-mode: soft-light; opacity: .8; }
+.lines { overflow: visible; fill: none; stroke: currentColor; pointer-events: none; }
+.lines path { vector-effect: non-scaling-stroke; }
+.big { font: 500 72px/70px var(--font-display); letter-spacing: -0.025em; text-wrap: balance; }
+.hero-copy .t-body-l { margin: var(--space-5) 0 0; max-width: 440px; }
+.hero-copy .big { margin-top: var(--space-4); }
+.art { display: block; width: 100%; height: auto; }
+@media (max-width: 1100px) { .big { font-size: 56px; line-height: 54px; } }
+@media (max-width: 479px) { .big { font-size: 40px; line-height: 44px; } }
+@media (prefers-reduced-motion: no-preference) { .fly { animation: fly 800ms cubic-bezier(.2, .7, .2, 1) backwards; } }
+@keyframes fly { from { transform: translate(-32px, 24px); } }
+
+.theme-night {
+  --surface: #05060A; --surface-raised: #0D1114; --text: #F7EBD3; --text-muted: #CFC4AC;
+  --accent: #FF6A4D; --accent-soft: #EF381C; --border: #2B5651; --ink-navy: #EF381C; --on-ink: #05060A; --focus: #F7EBD3;
+  --petrol: #0A5552; --mint: #87C9B5; --ivory: #F7EBD3;
+}
+.theme-print {
+  --surface: #FFFFFF; --surface-raised: #FFFFFF; --text: #17148C; --text-muted: #35327E;
+  --accent: #C4166E; --accent-soft: #F0359B; --border: #17148C; --ink-navy: #17148C; --on-ink: #FFE14A; --focus: #C4166E;
+  --yellow: #FFDB2E; --cyan: #5FD3E0; --pink: #FF93C9; --orange: #FF7A2B; --panel: #FFDB2E; --tile: #FFFFFF;
+  --bw: 4px; --key: #17148C; --guide: #17148C; --on-yellow: #17148C; --on-cyan: #17148C; --on-pink: #17148C; --on-tile: #17148C; --on-panel: #17148C; --last-btn: #17148C; --on-last-btn: #FFE14A;
+}
+/* cut paper: black, ivory, scarlet. No outlines anywhere. */
+.theme-cut {
+  --surface: #000000; --surface-raised: #161618; --text: #F6E9CD; --text-muted: #D9CBAA;
+  --accent: #FF6257; --accent-soft: #D2131A; --border: #4A463C; --ink-navy: #C40F16; --on-ink: #FFF6E0; --focus: #F6E9CD;
+  --yellow: #C40F16; --cyan: #1B1B1E; --pink: #C40F16; --panel: #F3E3C0; --tile: #F3E3C0; --tile-2: #F3E3C0;
+  --bw: 0px; --key: #000000; --guide: #161618; --on-yellow: #FFF6E0; --on-cyan: #F6E9CD; --on-pink: #FFF6E0; --on-tile: #161618; --on-panel: #161618; --last-btn: #F6E9CD; --on-last-btn: #161618;
+}
+/* teal: petrol, mint and one vermilion accent on warm white. */
+.theme-teal {
+  --surface: #FFFEFA; --surface-raised: #FFFEFA; --text: #10262A; --text-muted: #35514F;
+  --accent: #C22A12; --accent-soft: #EF381C; --border: #9CC9BC; --ink-navy: #EF381C; --on-ink: #101719; --focus: #00504F;
+  --yellow: #A9D9CA; --cyan: #E1EFE8; --pink: #87C9B5; --panel: #004D4D; --tile: #FFFEFA; --tile-2: #FFFEFA;
+  --bw: 0px; --key: #004D4D; --guide: #10262A; --on-yellow: #10262A; --on-cyan: #10262A; --on-pink: #10262A; --on-tile: #10262A; --on-panel: #F5EAD2; --last-btn: #004D4D; --on-last-btn: #F5EAD2;
+  --glass: #CBEADF; --frame: #F5EAD2; --cabin: #DCEDE4; --sand: #F5EAD2; --deep: #004D4D; --mist: #A9D9CA; --red: #EF381C;
+}
+/* dark mode. --surface and --cabin match the paper the night pictures are drawn on (scripts/draw/paper.js) */
+[data-mode='dark'] .theme-teal {
+  --surface: #0B1719; --surface-raised: #112427; --text: #F3EAD6; --text-muted: #B9C7BF;
+  --accent: #FF8266; --border: #3B6B65; --focus: #87C9B5;
+  --yellow: #12383B; --cyan: #10272A; --pink: #0A4645; --panel: #0F3336; --on-panel: #F3EAD6; --on-pink: #F3EAD6; --last-btn: #F3EAD6; --on-last-btn: #10262A;
+  --glass: #0F3B3F; --frame: #E9DDC2; --cabin: #14353A; --sand: #E3D6B8; --deep: #0A5553; --mist: #86BFAE;
+}
+/* each picture has a day and a night version; the hidden one is lazy, so it never downloads */
+html:not([data-mode='dark']) .night, [data-mode='dark'] .day { display: none; }
+/* shared by every page of the teal site */
+.band { padding: var(--space-9) 0; }
+.mid { width: min(100% - 2 * var(--space-6), 600px); margin: 0 auto; min-width: 0; }
+.mint { background: var(--cyan); }
+.petrol { background: var(--panel); color: var(--on-panel); --text: var(--on-panel); --text-muted: var(--on-panel); --accent: var(--on-panel); --focus: var(--on-panel); --border: #3D8079; }
+.last { background: var(--pink); color: var(--on-pink); --text: var(--on-pink); --text-muted: var(--on-pink); --focus: var(--on-pink); --accent: var(--on-pink); --ink-navy: var(--last-btn); --on-ink: var(--on-last-btn); }
+@media (max-width: 479px) { .mid { width: calc(100% - 2 * var(--space-5)); } .band { padding: var(--space-8) 0; } }

@@ -1,0 +1,49 @@
+---
+// The home page. Two of the five pictures live here; the others open the podcast, newsletter and about pages.
+import '../styles/paper.css';
+import Scene from '../components/Scene.astro';
+import HeroCopy from '../components/HeroCopy.astro';
+import EpisodeList from '../components/EpisodeList.astro';
+import PostGrid from '../components/PostGrid.astro';
+import BioNote from '../components/BioNote.astro';
+import Subscribe from '../components/Subscribe.astro';
+import Copy from '../components/Copy.astro';
+import { COPY } from '../data/home.js';
+const { episodes, posts, guide } = Astro.props;
+---
+<div class="center">
+  <Scene art="between" phone="teal/pair" pw={1183} ph={808} clear="16vw" eager alt="Two brothers stand at opposite edges, fishing. Each line drops into its own ripple."><HeroCopy /></Scene>
+</div>
+<div class="why">
+  <Scene art="between-path" phone="scenes-b/trail" pw={1500} ph={1483} clear="17vw" empty={!guide && !COPY.whyTitle} alt="Two boys on a path through a meadow of red flowers, one far ahead of the other.">
+    <Copy id="whyTitle" as="h2" class="t-display-l" guide={guide} />
+    <Copy id="whyBody" class="t-body-l" guide={guide} />
+  </Scene>
+</div>
+<section class="band mint"><div class="mid">
+  {episodes.length ? <EpisodeList episodes={episodes} /> : <p class="t-body-l">The first episode isn't out yet. Leave your email and I'll send it to you.</p>}
+  {episodes.length > 0 && <p class="next"><a class="btn btn-quiet" href="/podcast/">all episodes</a></p>}
+</div></section>
+{posts.length > 0 && (
+  <section class="band"><div class="page shelf">
+    <h2 class="t-display-l">from the newsletter</h2>
+    <PostGrid posts={posts.slice(0, 3)} as="h3" />
+    <p class="next"><a class="btn btn-quiet" href="/newsletter/">all newsletters</a></p>
+  </div></section>
+)}
+<section class="band petrol"><div class="mid"><BioNote /></div></section>
+<section class="band last"><div class="mid">
+  {(COPY.closingLine || guide) ? <Copy id="closingLine" as="h2" class="t-display-l" guide={guide} /> : <h2 class="t-display-l">you've been added to the group chat</h2>}
+  <Subscribe bare id="email-last" />
+</div></section>
+<style>
+  .center :global(.words) { gap: 0; }
+  .why { padding-top: var(--space-6); }
+  .mid h2, .shelf h2 { margin-bottom: var(--space-5); }
+  .next { margin-top: var(--space-5); }
+  @media (min-width: 880px) {
+    .center :global(.words) { text-align: center; }
+    .center :global(.t-body-l) { margin-left: auto; margin-right: auto; }
+    .center :global(.big) { font-size: clamp(44px, 4.7vw, 72px); line-height: .98; }
+  }
+</style>

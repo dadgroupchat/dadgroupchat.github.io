@@ -1,0 +1,80 @@
+/* dadgroupchat design tokens. Generated from tokens.json. Do not edit by hand. */
+
+:root {
+  /* base colors */
+  --ink-navy: #2B3A4A;
+  --dusty-blue: #7C9EB8;
+  --sage: #7E9A80;
+  --clay: #C87B5F;
+  --clay-deep: #A85338;
+  --honey: #E2B15A;
+  --cream: #F4EEE2;
+  --paper: #FBF8F1;
+  --stone: #C9BFAE;
+  --slate: #4A5560;
+
+  /* role colors, daytime theme (the brand) */
+  --surface: var(--cream);
+  --surface-raised: var(--paper);
+  --text: var(--ink-navy);
+  --text-muted: var(--slate);
+  --accent: var(--clay-deep);
+  --accent-soft: var(--clay);
+  --border: var(--stone);
+  --on-ink: var(--cream);
+  --focus: var(--clay-deep);
+
+  /* type families */
+  --font-display: Poppins, system-ui, -apple-system, sans-serif;
+  --font-body: Lora, Georgia, "Times New Roman", serif;
+  --font-accent: Caveat, "Bradley Hand", cursive;
+
+  /* spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+
+  /* radius */
+  --radius-none: 0;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-pill: 999px;
+  --radius-disc: 50%;
+
+  /* layout */
+  --page-max: 1120px;
+  --content-max: 720px;
+  --measure: 68ch;
+}
+
+/* ink field: podcast cover, avatar disc, dark app chrome. Not a site dark mode. */
+[data-theme="ink"] {
+  --surface: var(--ink-navy);
+  --surface-raised: var(--ink-navy);
+  --text: var(--cream);
+  --text-muted: var(--stone);
+  --accent: var(--honey);
+  --border: var(--slate);
+  --focus: var(--honey);
+}
+
+/* named type styles */
+.t-display-xl { font-family: var(--font-display); font-size: 56px; line-height: 54px; font-weight: 500; letter-spacing: -0.015em; }
+.t-display-l { font-family: var(--font-display); font-size: 40px; line-height: 44px; font-weight: 500; letter-spacing: -0.01em; }
+.t-heading { font-family: var(--font-display); font-size: 28px; line-height: 34px; font-weight: 500; }
+.t-subheading { font-family: var(--font-display); font-size: 20px; line-height: 28px; font-weight: 500; }
+.t-eyebrow { font-family: var(--font-display); font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0.14em; }
+.t-body-l { font-family: var(--font-body); font-size: 19px; line-height: 32px; font-weight: 400; }
+.t-body { font-family: var(--font-body); font-size: 17px; line-height: 30px; font-weight: 400; }
+.t-body-s { font-family: var(--font-body); font-size: 15px; line-height: 26px; font-weight: 400; }
+.t-quote { font-family: var(--font-body); font-size: 21px; line-height: 34px; font-weight: 400; font-style: italic; }
+.t-button { font-family: var(--font-display); font-size: 15px; line-height: 20px; font-weight: 500; }
+.t-nav { font-family: var(--font-display); font-size: 15px; line-height: 20px; font-weight: 400; }
+.t-label { font-family: var(--font-display); font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0.08em; }
+.t-hand { font-family: var(--font-accent); font-size: 26px; line-height: 30px; font-weight: 400; }

@@ -1,0 +1,8 @@
+---
+import Base from '../layouts/Base.astro';
+import Home from '../homes/Home.astro';
+import PreviewNote from '../components/PreviewNote.astro';
+import { getSite } from '../lib/site.js';
+const site = await getSite();
+---
+<Base theme="teal"><PreviewNote slot="preview" /><Home {...site} /></Base>
