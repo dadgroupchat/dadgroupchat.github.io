@@ -10,8 +10,11 @@ import { HERO_TEXT, HERO_LINE, HERO_INTRO, HERO_INVITE, HERO_BUTTON } from '../c
   <Subscribe bare button={HERO_BUTTON} />
 </div>
 <style>
-  /* a text he just sent: the square corner is where it came from */
-  .text { width: fit-content; max-width: 100%; margin: 0; padding: 10px var(--space-4); border-radius: 20px 20px 20px 4px; background: var(--yellow); color: var(--text); font: 500 16px/22px var(--font-display); }
+  /* a text he just sent: blue, white words, tail on the right like a phone */
+  .text { position: relative; isolation: isolate; width: fit-content; max-width: calc(100% - 8px); margin: 0; padding: 9px 16px; border-radius: 20px; background: var(--imessage); color: var(--on-imessage); font: 400 17px/22px var(--font-phone); }
+  .text::before, .text::after { content: ''; position: absolute; z-index: -1; bottom: 0; height: 22px; }
+  .text::before { right: -7px; width: 20px; background: var(--imessage); border-bottom-left-radius: 16px 14px; }
+  .text::after { right: -26px; width: 26px; background: var(--surface); border-bottom-left-radius: 10px; }
   .hero-copy .big { margin-top: var(--space-5); line-height: 1.08; }
   h1 span { display: block; }
   h1 span, .hero-copy .muted { text-wrap: balance; }

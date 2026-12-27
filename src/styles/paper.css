@@ -37,6 +37,8 @@
   --yellow: #A9D9CA; --cyan: #E1EFE8; --pink: #87C9B5; --panel: #004D4D; --tile: #FFFEFA; --tile-2: #FFFEFA;
   --bw: 0px; --key: #004D4D; --guide: #10262A; --on-yellow: #10262A; --on-cyan: #10262A; --on-pink: #10262A; --on-tile: #10262A; --on-panel: #F5EAD2; --last-btn: #004D4D; --on-last-btn: #F5EAD2;
   --glass: #CBEADF; --frame: #F5EAD2; --cabin: #DCEDE4; --sand: #F5EAD2; --deep: #004D4D; --mist: #A9D9CA; --red: #EF381C;
+  /* the text bubble: iMessage blue, a shade deeper so white words are easy to read */
+  --imessage: #0071EB; --on-imessage: #FFFFFF; --font-phone: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 /* dark mode. --surface and --cabin match the paper the night pictures are drawn on (scripts/draw/paper.js) */
 [data-mode='dark'] .theme-teal {
