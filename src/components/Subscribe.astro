@@ -1,7 +1,7 @@
 ---
 import { SUBSTACK } from '../config.js';
 // bare: just the field, for a hero. Otherwise the full panel.
-const { bare = false, id = 'email' } = Astro.props;
+const { bare = false, id = 'email', button = 'subscribe' } = Astro.props;
 ---
 <div class:list={{ panel: !bare }}>
   {!bare && (
@@ -12,7 +12,7 @@ const { bare = false, id = 'email' } = Astro.props;
   <form class="field" data-subscribe action={`${SUBSTACK}/subscribe`} method="get" novalidate>
     <label class="sr" for={id}>email address</label>
     <input id={id} name="email" type="email" placeholder="your email" autocomplete="email" required aria-describedby={`${id}-error`} />
-    <button class="btn btn-primary" type="submit">subscribe</button>
+    <button class="btn btn-primary" type="submit">{button}</button>
   </form>
   <p class="field-error t-body-s" id={`${id}-error`} role="alert"></p>
   <p class="t-body-s muted blurb">You'll confirm on Substack. Unsubscribe whenever.</p>

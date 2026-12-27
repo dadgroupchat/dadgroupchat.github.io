@@ -1,10 +1,19 @@
 ---
 import Subscribe from './Subscribe.astro';
-import { EYEBROW, HERO_LINE, SUBHEAD } from '../config.js';
+import { HERO_TEXT, HERO_LINE, HERO_INTRO, HERO_INVITE, HERO_BUTTON } from '../config.js';
 ---
 <div class="hero-copy">
-  <p class="t-eyebrow accent">{EYEBROW}</p>
-  <h1 class="big">{HERO_LINE}</h1>
-  <p class="t-body-l muted">{SUBHEAD}</p>
-  <Subscribe bare />
+  <p class="text">{HERO_TEXT}</p>
+  <h1 class="big">{HERO_LINE.map((line) => <><span>{line}</span>{' '}</>)}</h1>
+  <p class="t-body-l muted">{HERO_INTRO}</p>
+  <p class="t-body-l invite">{HERO_INVITE}</p>
+  <Subscribe bare button={HERO_BUTTON} />
 </div>
+<style>
+  /* a text he just sent: the square corner is where it came from */
+  .text { width: fit-content; max-width: 100%; margin: 0; padding: 10px var(--space-4); border-radius: 20px 20px 20px 4px; background: var(--yellow); color: var(--text); font: 500 16px/22px var(--font-display); }
+  .hero-copy .big { margin-top: var(--space-5); line-height: 1.08; }
+  h1 span { display: block; }
+  h1 span, .hero-copy .muted { text-wrap: balance; }
+  .hero-copy .invite { margin-top: var(--space-3); color: var(--text); font-weight: 500; }
+</style>

@@ -7,8 +7,13 @@ export const PODCAST_FEED = NEWSLETTER_FEED;
 
 // Decided brand strings. Quoted exactly from the design system.
 export const NAME = 'the dad group chat';
-export const EYEBROW = 'a podcast and newsletter for dads';
-export const HERO_LINE = 'the talk between the small talk';
+// The top of the home page: a text message, two short sentences, then Danny going first.
+export const HERO_TEXT = 'any other dads still figuring this out?';
+export const HERO_LINE = ["i'll tell you what i fear.", 'i bet you feel it too.'];
+export const HERO_INTRO = "I'm Danny, a dad of two boys. I'm afraid I won't be the dad they need.";
+export const HERO_INVITE = 'Come figure it out with me.';
+export const HERO_BUTTON = "i'm in";
+// The line under the podcast page title.
 export const SUBHEAD =
   'Long-form conversations with fathers about marriage, work, and the guilt nobody mentions.';
 export const DESCRIPTION =

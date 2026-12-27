@@ -13,7 +13,7 @@ export const COPY = {
   newsletterIntro: '',
   guestTitle: '',
   guestBody: '',
-  closingLine: '',
+  closingLine: 'the talk between the small talk',
 };
 
 // What each empty spot is asking for: [number, what goes here, length]
