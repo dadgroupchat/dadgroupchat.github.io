@@ -1,6 +1,7 @@
 ---
 import '../styles/tokens.css';
 import '../styles/site.css';
+import Logo from '../components/Logo.astro';
 import { NAME, DESCRIPTION } from '../config.js';
 const { title, current, noindex = false, theme, description = DESCRIPTION } = Astro.props;
 const full = title ? `${title} · ${NAME}` : NAME;
@@ -23,8 +24,10 @@ const nav = ['podcast', 'newsletter', 'about'];
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content={theme === 'teal' ? '#FFFEFA' : '#F4EEE2'} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content={'#F4EEE2'} />
+    <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png" />
+    <link rel="icon" href="/favicon.svg" sizes="any" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     {theme === 'teal' && <script is:inline>
       // before anything is drawn: light, unless they chose dark last time
       (() => {
@@ -32,7 +35,7 @@ const nav = ['podcast', 'newsletter', 'about'];
         const saved = () => { try { return localStorage.getItem('mode'); } catch { return null; } };
         const show = (mode) => {
           root.dataset.mode = mode;
-          document.querySelector('meta[name="theme-color"]').content = mode === 'dark' ? '#0B1719' : '#FFFEFA';
+          document.querySelector('meta[name="theme-color"]').content = mode === 'dark' ? '#0E1C2B' : '#F4EEE2';
           document.querySelector('.mode')?.setAttribute('aria-label', mode === 'dark' ? 'switch to light mode' : 'switch to dark mode');
         };
         const now = () => show(saved() === 'dark' ? 'dark' : 'light');
@@ -54,7 +57,7 @@ const nav = ['podcast', 'newsletter', 'about'];
     <slot name="preview" />
     <header class="bar">
       <div class="page">
-        <a class="masthead" href="/">{NAME}</a>
+        <a class="masthead" href="/" aria-label={NAME}><Logo /></a>
         <div class="tools">
           <nav class="nav t-nav" aria-label="main">
             {nav.map((n) => <a href={`/${n}/`} aria-current={current === n ? 'page' : undefined}>{n}</a>)}

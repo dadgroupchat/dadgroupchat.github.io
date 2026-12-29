@@ -10,13 +10,14 @@ import { HERO_TEXT, HERO_LINE, HERO_INTRO, HERO_INVITE, HERO_BUTTON } from '../c
   <Subscribe bare button={HERO_BUTTON} />
 </div>
 <style>
-  /* a text he just sent: blue, white words, tail on the right like a phone */
-  .text { position: relative; isolation: isolate; width: fit-content; max-width: calc(100% - 8px); margin: 0; padding: 9px 16px; border-radius: 20px; background: var(--imessage); color: var(--on-imessage); font: 400 17px/22px var(--font-phone); }
+  /* a text he just sent: tail on the right like a phone */
+  .text { position: relative; isolation: isolate; width: fit-content; max-width: calc(100% - 8px); margin: 0; padding: 9px 16px; border-radius: 20px; background: var(--bubble); color: var(--on-bubble); font: 400 17px/22px var(--font-phone); }
   .text::before, .text::after { content: ''; position: absolute; z-index: -1; bottom: 0; height: 22px; }
-  .text::before { right: -7px; width: 20px; background: var(--imessage); border-bottom-left-radius: 16px 14px; }
+  .text::before { right: -7px; width: 20px; background: var(--bubble); border-bottom-left-radius: 16px 14px; }
   .text::after { right: -26px; width: 26px; background: var(--surface); border-bottom-left-radius: 10px; }
-  .hero-copy .big { margin-top: var(--space-5); line-height: 1.08; }
-  h1 span { display: block; }
-  h1 span, .hero-copy .muted { text-wrap: balance; }
+  /* one sentence per line at every width */
+  .hero-copy .big { margin-top: var(--space-5); font-size: min(8.4vw, 52px); line-height: 1.12; }
+  h1 span { display: block; white-space: nowrap; }
+  .hero-copy .muted { text-wrap: balance; }
   .hero-copy .invite { margin-top: var(--space-3); color: var(--text); font-weight: 500; }
 </style>

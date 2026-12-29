@@ -30,29 +30,30 @@
   --yellow: #C40F16; --cyan: #1B1B1E; --pink: #C40F16; --panel: #F3E3C0; --tile: #F3E3C0; --tile-2: #F3E3C0;
   --bw: 0px; --key: #000000; --guide: #161618; --on-yellow: #FFF6E0; --on-cyan: #F6E9CD; --on-pink: #FFF6E0; --on-tile: #161618; --on-panel: #161618; --last-btn: #F6E9CD; --on-last-btn: #161618;
 }
-/* teal: petrol, mint and one vermilion accent on warm white. */
+/* the site: brand colors with the volume up. Cream, ink navy, dusty blue and clay; clay is the one warm accent on the page. */
 .theme-teal {
-  --surface: #FFFEFA; --surface-raised: #FFFEFA; --text: #10262A; --text-muted: #35514F;
-  --accent: #C22A12; --accent-soft: #EF381C; --border: #9CC9BC; --ink-navy: #EF381C; --on-ink: #101719; --focus: #00504F;
-  --yellow: #A9D9CA; --cyan: #E1EFE8; --pink: #87C9B5; --panel: #004D4D; --tile: #FFFEFA; --tile-2: #FFFEFA;
-  --bw: 0px; --key: #004D4D; --guide: #10262A; --on-yellow: #10262A; --on-cyan: #10262A; --on-pink: #10262A; --on-tile: #10262A; --on-panel: #F5EAD2; --last-btn: #004D4D; --on-last-btn: #F5EAD2;
-  --glass: #CBEADF; --frame: #F5EAD2; --cabin: #DCEDE4; --sand: #F5EAD2; --deep: #004D4D; --mist: #A9D9CA; --red: #EF381C;
-  /* the text bubble: iMessage blue, a shade deeper so white words are easy to read */
-  --imessage: #0071EB; --on-imessage: #FFFFFF; --font-phone: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --surface: #F4EEE2; --surface-raised: #FBF8F1; --text: #17304A; --text-muted: #3F5266;
+  --accent: #A93A14; --accent-soft: #E0532A; --border: #C9BFAE; --ink-navy: #17304A; --on-ink: #F4EEE2; --focus: #1F5C94;
+  --cyan: #D0E5F4; --pink: #6DB3E2; --panel: #17304A; --on-pink: #13283F; --on-panel: #F4EEE2; --last-btn: #13283F; --on-last-btn: #F4EEE2;
+  --glass: #C4E3F6; --frame: #FBF8F1; --cabin: #D9EAF5; --sand: #F3D491; --deep: #17304A; --mist: #8CC4EA; --red: #E0532A;
+  /* the text bubble: the only solid clay in the header, so it stands out */
+  --bubble: #C8431B; --on-bubble: #FFFFFF; --font-phone: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
-/* dark mode. --surface and --cabin match the paper the night pictures are drawn on (scripts/draw/paper.js) */
+/* dark mode, where the brand's warm accent is honey. --surface and --cabin match the paper the night pictures are drawn on (scripts/draw/paper.js) */
 [data-mode='dark'] .theme-teal {
-  --surface: #0B1719; --surface-raised: #112427; --text: #F3EAD6; --text-muted: #B9C7BF;
-  --accent: #FF8266; --border: #3B6B65; --focus: #87C9B5;
-  --yellow: #12383B; --cyan: #10272A; --pink: #0A4645; --panel: #0F3336; --on-panel: #F3EAD6; --on-pink: #F3EAD6; --last-btn: #F3EAD6; --on-last-btn: #10262A;
-  --glass: #0F3B3F; --frame: #E9DDC2; --cabin: #14353A; --sand: #E3D6B8; --deep: #0A5553; --mist: #86BFAE;
+  --surface: #0E1C2B; --surface-raised: #17304A; --text: #F4EEE2; --text-muted: #C9BFAE;
+  --accent: #F5B83D; --border: #3B5875; --ink-navy: #F4EEE2; --on-ink: #13283F; --focus: #8CC4EA;
+  --cyan: #13283F; --pink: #1D5385; --panel: #17304A; --on-pink: #F4EEE2; --last-btn: #F4EEE2; --on-last-btn: #13283F;
+  --glass: #17456D; --frame: #EFE5D0; --cabin: #17324C; --sand: #E9C679; --deep: #1D4A75; --mist: #7DB6E0;
+  --bubble: #F5B83D; --on-bubble: #13283F;
 }
 /* each picture has a day and a night version; the hidden one is lazy, so it never downloads */
 html:not([data-mode='dark']) .night, [data-mode='dark'] .day { display: none; }
-/* shared by every page of the teal site */
+/* shared by every page */
 .band { padding: var(--space-9) 0; }
 .mid { width: min(100% - 2 * var(--space-6), 600px); margin: 0 auto; min-width: 0; }
-.mint { background: var(--cyan); }
-.petrol { background: var(--panel); color: var(--on-panel); --text: var(--on-panel); --text-muted: var(--on-panel); --accent: var(--on-panel); --focus: var(--on-panel); --border: #3D8079; }
+.mint { background: var(--cyan); --border: #8FB3CE; }
+[data-mode='dark'] .mint { --border: #3B5875; }
+.petrol { background: var(--panel); color: var(--on-panel); --text: var(--on-panel); --text-muted: var(--on-panel); --accent: var(--on-panel); --focus: var(--on-panel); --border: #4A6B8C; }
 .last { background: var(--pink); color: var(--on-pink); --text: var(--on-pink); --text-muted: var(--on-pink); --focus: var(--on-pink); --accent: var(--on-pink); --ink-navy: var(--last-btn); --on-ink: var(--on-last-btn); }
 @media (max-width: 479px) { .mid { width: calc(100% - 2 * var(--space-5)); } .band { padding: var(--space-8) 0; } }
